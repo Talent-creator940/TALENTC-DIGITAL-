@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="TalentC Digital">
+<meta name="description" content="TalentC Digital - Warren Park Harare">
+<title>TalentC Digital</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f0710;color:#fff;line-height:1.6;padding-bottom:80px;overflow-x:hidden}
+a{color:#ff6b9d;text-decoration:none}
+.hearts{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:1;overflow:hidden}
+.hearts span{position:absolute;bottom:-20px;font-size:20px;opacity:.35;animation:floatUp 8s infinite}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:.5}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.top{position:sticky;top:0;z-index:100;background:rgba(15,7,16,.95);border-bottom:1px solid #3a1a2e;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900}.logo span{color:#ff6b9d}
+.nav{display:flex;gap:6px;overflow:auto}
+.nav button{white-space:nowrap;padding:9px 14px;border-radius:99px;border:1px solid #3a1a2e;background:transparent;color:#ccc;font-size:13px;font-weight:600;cursor:pointer}
+.nav button.active{background:linear-gradient(90deg,#ff6b9d,#f5c518);color:#000;border:none}
+.page{display:none;max-width:880px;margin:auto;padding:24px 16px;position:relative;z-index:2}
+.page.show{display:block}
+.hero{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#ff6b9d22,#f5c51822);border:1px solid #ff6b9d44;border-radius:22px;padding:22px}
+.hero img{width:115px;height:115px;border-radius:50%;object-fit:cover;border:3px solid #ff6b9d;box-shadow:0 0 25px #ff6b9d66}
+.hero h1{font-size:30px;line-height:1.2}.hero h1 span{color:#ff6b9d}
+.hero p{color:#ccc;font-size:14px}
+.loveBadge{display:inline-block;background:linear-gradient(90deg,#ff6b9d,#f5c518);color:#000;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:900;margin:3px}
+h2{font-size:22px;margin:26px 0 12px}.card{background:#1c0f1e;border:1px solid #3a1a2e;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.card img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex-shrink:0}.card img.round{border-radius:50%}
+.info{flex:1;min-width:0}.info b{font-size:15px;display:block}.info p{color:#bbb;font-size:13px}
+.btn{padding:11px 16px;border-radius:99px;border:none;font-weight:800;cursor:pointer;font-size:14px}
+.btn-love{background:linear-gradient(90deg,#ff6b9d,#f5c518);color:#000}.btn-dark{background:#2a1a2e;color:#fff}.btn-green{background:#25D366;color:#fff}.btn-red{background:#ef4444;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:#1c0f1e;border:1px solid #3a1a2e;border-radius:16px;padding:18px;text-align:center}
+.box h3{margin:6px 0}.box p{color:#bbb;font-size:13px}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #3a1a2e;background:#1c0f1e;color:#fff;margin:6px 0;outline:none}
+.search{display:flex;gap:8px}.search input{flex:1;border-radius:99px}.search button{padding:13px 18px;border-radius:99px;border:none;background:linear-gradient(90deg,#ff6b9d,#f5c518);color:#000;font-weight:800}
+.chip{padding:8px 13px;border-radius:99px;border:1px solid #3a1a2e;background:#1c0f1e;color:#ccc;font-size:12px;cursor:pointer}
+.terminal{background:#000;border:1px solid #ff6b9d;border-radius:14px;padding:14px;font-family:monospace;font-size:13px;white-space:pre-wrap;max-height:300px;overflow:auto}
+.cyberBox{background:#1c0f1e;border:1px solid #ff6b9d44;border-radius:16px;padding:16px;margin-bottom:14px}
+.apiRow{background:#1c0f1e;border:1px solid #3a1a2e;border-radius:12px;padding:14px;margin-bottom:10px}
+.apiRow code{display:block;background:#000;padding:8px;border-radius:8px;font-size:11px;color:#ff6b9d;word-break:break-all;margin:8px 0}
+.quiz{background:#1c0f1e;border:1px solid #ff6b9d;border-radius:16px;padding:20px;text-align:center}
+.opt{width:100%;padding:12px;margin:6px 0;border-radius:99px;border:1px solid #3a1a2e;background:#2a1a2e;color:#fff;cursor:pointer}
+.aiBox{background:#1c0f1e;border:1px solid #3a1a2e;border-radius:16px;padding:14px;height:340px;overflow:auto}
+.msg{background:#2a1a2e;padding:10px;border-radius:12px;margin:6px 0;font-size:14px;word-break:break-word}.msg.me{background:linear-gradient(90deg,#ff6b9d,#f5c518);color:#000}
+.footer{border-top:1px solid #3a1a2e;padding:20px;text-align:center;color:#999;font-size:12px;margin-top:30px}
+.wa{position:fixed;bottom:90px;right:18px;z-index:200;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none}
+#player{position:fixed;bottom:0;left:0;right:0;background:#1c0f1e;border-top:1px solid #ff6b9d;padding:10px;display:none;z-index:99}
+#player audio{width:100%;height:36px}
+.loveNote{background:linear-gradient(135deg,#ff6b9d,#f5c518);color:#000;border-radius:16px;padding:16px;text-align:center;font-weight:800;margin:14px 0}
+.newsImg{width:100%;height:160px;object-fit:cover;border-radius:12px}
+.weatherCard{background:linear-gradient(135deg,#1c0f1e,#2a1a2e);border:1px solid #f5c518;border-radius:16px;padding:16px;margin-bottom:14px}
+@media(max-width:600px){.hero{flex-direction:column;text-align:center}.grid{grid-template-columns:1fr}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<a class="wa" href="https://wa.me/263777647498?text=Hi%20TalentC%20Digital!%20I%20want%20a%20website%20made%20with%20love" target="_blank">💬</a>
+<div class="top"><div class="logo">Talent<span>C</span> 💖</div>
+<div class="nav">
+<button onclick="go('home')" id="n-home" class="active">Home</button>
+<button onclick="go('services')" id="n-services">Services</button>
+<button onclick="go('music')" id="n-music">Music</button>
+<button onclick="go('movies')" id="n-movies">Movies</button>
+<button onclick="go('news')" id="n-news">World News</button>
+<button onclick="go('brain')" id="n-brain">Brain Tally</button>
+<button onclick="go('ai')" id="n-ai">AI</button>
+<button onclick="go('api')" id="n-api">500 APIs</button>
+<button onclick="go('cyber')" id="n-cyber">Cyber</button>
+<button onclick="go('contact')" id="n-contact">Contact</button>
+</div></div>
+
+<div id="page-home" class="page show">
+<div class="hero"><img src="profile.jpg" onerror="this.onerror=null;this.src='IMG-20261122-WA0000.jpg'"><div><h1>TalentC Digital<br><span>Tinashe Chabwinja 💖</span></h1><p><b>TalentC Digital</b> • Warren Park, Harare • HTML • CSS • Python • APIs • AI • Cyber</p><div style="margin-top:8px"><span class="loveBadge">💖 Made With Love</span><span class="loveBadge">✨ Premium</span><span class="loveBadge">🌍 For Everyone</span></div><p style="margin-top:10px"><button class="btn btn-love" onclick="go('services')">My Services →</button> <button class="btn btn-dark" onclick="go('news')">World News 🌍</button></p></div></div>
+<div class="loveNote">💖 Thank you for visiting TalentC Digital 💖</div>
+<h2>What I Do 💖</h2>
+<div class="grid">
+<div class="box"><h3>🌐 Website Programming 💖</h3><p>Business, portfolio, shops, schools, churches.</p><button class="btn btn-love" style="width:100%;margin-top:10px" onclick="go('services')">View</button></div>
+<div class="box"><h3>📱 App Programming 💖</h3><p>Music apps, movie apps, quiz apps.</p><button class="btn btn-love" style="width:100%;margin-top:10px" onclick="go('services')">View</button></div>
+<div class="box"><h3>🔌 API Development 💖</h3><p>500+ APIs. Search ALL APIs with Bot.</p><button class="btn btn-love" style="width:100%;margin-top:10px" onclick="go('api')">View APIs</button></div>
+<div class="box"><h3>🤖 AI Development 💖</h3><p>Chatbots + Answers.</p><button class="btn btn-love" style="width:100%;margin-top:10px" onclick="go('ai')">Chat AI</button></div>
+<div class="box"><h3>📰 World News + Weather 💖</h3><p>Worldwide news + Harare + World weather.</p><button class="btn btn-love" style="width:100%;margin-top:10px" onclick="go('news')">Read News</button></div>
+<div class="box"><h3>🛡️ Cyber Security 💖</h3><p>Scam, leak, password, IP, 2FA - all free.</p><button class="btn btn-red" style="width:100%;margin-top:10px" onclick="go('cyber')">Check Security</button></div>
+</div>
+<div style="background:#1c0f1e;border:1px solid #ff6b9d44;border-radius:16px;padding:16px;margin-top:18px"><b>🌦️ Harare Live Widget 💖</b><p id="weatherWidget" style="margin-top:8px">Loading...</p><p id="rateWidget" style="margin-top:6px">Loading USD rate...</p><button class="btn btn-love" onclick="loadWidgets()">↻ Refresh With Love</button></div>
+</div>
+
+<div id="page-services" class="page">
+<h2>💼 Services Catalog 💖</h2><p style="color:#bbb">TalentC Digital • Warren Park, Harare • +263 777 647 498</p>
+<div class="card"><div class="info"><b>Business Website</b><p>Shop, salon, church, school.</p></div><button class="btn btn-green" onclick="order('Business Website')">DM To Order 💖</button></div>
+<div class="card"><div class="info"><b>Portfolio Website</b><p>Show your work beautifully.</p></div><button class="btn btn-green" onclick="order('Portfolio Website')">DM To Order 💖</button></div>
+<div class="card"><div class="info"><b>E-Commerce / Shop</b><p>Sell online with cart + WhatsApp.</p></div><button class="btn btn-green" onclick="order('Shop Website')">DM To Order 💖</button></div>
+<div class="card"><div class="info"><b>Music App</b><p>Search, play and download music.</p></div><button class="btn btn-green" onclick="order('Music App')">DM To Order 💖</button></div>
+<div class="card"><div class="info"><b>Movie App</b><p>Movies and series.</p></div><button class="btn btn-green" onclick="order('Movie App')">DM To Order 💖</button></div>
+<div class="card"><div class="info"><b>AI Chatbot</b><p>Friendly AI for your business.</p></div><button class="btn btn-green" onclick="order('AI Chatbot')">DM To Order 💖</button></div>
+<div class="card"><div class="info"><b>Custom API</b><p>API made just for you.</p></div><button class="btn btn-green" onclick="order('Custom API')">DM To Order 💖</button></div>
+</div>
+
+<div id="page-music" class="page">
+<h2>🎵 TalentC Digital Music 💖</h2>
+<div class="search"><input id="mq" value="Hulengende" placeholder="Search song..."><button onclick="searchMusic()">Search 💖</button></div>
+<div style="display:flex;gap:6px;margin:10px 0;overflow:auto"><button class="chip" onclick="quickMusic('Hulengende')">Hulengende 💖</button><button class="chip" onclick="quickMusic('Amapiano')">Amapiano</button><button class="chip" onclick="quickMusic('Gospel')">Gospel</button><button class="chip" onclick="quickMusic('Winky D')">Winky D</button></div>
+<div id="mStatus" style="color:#bbb;font-size:13px">Searching...</div><div id="mResults"></div>
+</div>
+
+<div id="page-movies" class="page">
+<h2>🎬 TalentC Digital Movies 💖</h2>
+<p style="color:#bbb;font-size:13px">Latest movies - click Movies tab and they show automatically.</p>
+<div class="search"><input id="mvq" value="" placeholder="Search movie..."><button onclick="searchMovies()">Search 💖</button></div>
+<div style="display:flex;gap:6px;margin:10px 0;overflow:auto"><button class="chip" onclick="loadLatestMovies()">🔥 Latest</button><button class="chip" onclick="quickMovie('Avengers')">Avengers</button><button class="chip" onclick="quickMovie('Avatar')">Avatar</button><button class="chip" onclick="quickMovie('Black Panther')">Black Panther</button></div>
+<div id="mvStatus" style="color:#bbb;font-size:13px">Loading latest...</div><div id="mvResults"></div><div id="movieDetail"></div>
+</div>
+
+<div id="page-news" class="page">
+<h2>📰 TalentC Digital WORLD NEWS 💖 🌍</h2>
+<p style="color:#bbb">Worldwide News + Weather Reports - Live.</p>
+<div class="weatherCard">
+<h3>🌦️ WEATHER REPORTS - WORLDWIDE 💖</h3>
+<p style="color:#bbb;font-size:13px">Harare + World cities.</p>
+<div id="newsWeather" style="margin-top:10px">Loading weather reports...</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+<button class="chip" onclick="loadNewsWeather('harare')">🇿🇼 Harare</button>
+<button class="chip" onclick="loadNewsWeather('london')">🇬🇧 London</button>
+<button class="chip" onclick="loadNewsWeather('newyork')">🇺🇸 New York</button>
+<button class="chip" onclick="loadNewsWeather('capetown')">🇿🇦 Cape Town</button>
+<button class="chip" onclick="loadNewsWeather('lagos')">🇳🇬 Lagos</button>
+<button class="chip" onclick="loadNewsWeather('dubai')">🇦🇪 Dubai</button>
+</div>
+<button class="btn btn-love" style="width:100%;margin-top:10px" onclick="loadNewsWeather('all')">↻ Refresh All Weather 💖</button>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
+<button class="chip" onclick="loadNews('world')">🌍 WORLD</button>
+<button class="chip" onclick="loadNews('africa')">🌍 Africa</button>
+<button class="chip" onclick="loadNews('zimbabwe')">🇿🇼 Zimbabwe</button>
+<button class="chip" onclick="loadNews('harare')">🏙️ Harare</button>
+<button class="chip" onclick="loadNews('tech')">💻 Tech</button>
+<button class="chip" onclick="loadNews('sport')">⚽ Sport</button>
+<button class="chip" onclick="loadNews('business')">💰 Business</button>
+<button class="chip" onclick="loadNews('music')">🎵 Music</button>
+<button class="chip" onclick="loadNews('mynews')">💖 My News</button>
+</div>
+<div class="search"><input id="newsQ" placeholder="Search worldwide news..."><button onclick="searchNews()">Search 🌍</button></div>
+<div id="newsStatus" style="color:#bbb">Loading worldwide news...</div><div id="newsResults"></div>
+<h2>✍️ Add Your Own News 💖</h2>
+<input id="myNewsTitle" placeholder="News Title 💖"><textarea id="myNewsBody" placeholder="Write your news here..."></textarea><input id="myNewsImg" placeholder="Image link (optional)">
+<button class="btn btn-love" style="width:100%" onclick="addMyNews()">Publish My News 💖</button>
+</div>
+
+<div id="page-brain" class="page">
+<h2>🧠 Brain Tally 💖</h2>
+<div class="quiz"><p>Score: <b id="score">0</b> | Lives: <b id="lives">3</b> | Best: <b id="best">0</b> | Asked: <b id="asked">0</b></p><h2 id="qText">Ready with love?</h2><p id="qCat" style="color:#ff6b9d"></p><div id="opts"></div><button class="btn btn-love" onclick="startQuiz()">Start Game 💖</button></div>
+<div class="loveNote">💖 You are smart, you are loved, you can do it! 💖</div>
+</div>
+
+<div id="page-ai" class="page">
+<h2>🤖 TalentC AI 💖</h2>
+<p style="color:#bbb;font-size:13px">Ask anything. I will answer you.</p>
+<div class="aiBox" id="aiBox"><div class="msg">Hi! 💖 I am TalentC AI. Ask me "Who is Winky D?" or "What is Python?" What is your name?</div></div>
+<div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap"><button class="chip" onclick="askQuick('Who is Winky D?')">Who is Winky D?</button><button class="chip" onclick="askQuick('What is Python?')">What is Python?</button><button class="chip" onclick="askQuick('Harare Zimbabwe')">Harare?</button><button class="chip" onclick="askQuick('Tell me a joke')">Tell me a joke 😂</button></div>
+<div class="search"><input id="aiInput" placeholder="Ask TalentC AI..."><button onclick="askAI()">Ask 💖</button></div>
+<p style="color:#999;font-size:12px;margin-top:8px">Creator: TalentC | tinashechabwinja@gmail.com | +263 777 647 498</p>
+</div>
+
+<div id="page-api" class="page">
+<h2>🔌 API Dashboard - 500+ APIs 💖</h2>
+<div style="background:#1c0f1e;border:1px solid #ff6b9d;padding:14px;border-radius:14px;margin:10px 0"><b>🤖 API BOT - Search Internet 💖</b><p style="color:#bbb;font-size:13px">Type weather, crypto, music, movies - Bot searches Public APIs live.</p>
+<div class="search"><input id="apiBotQ" placeholder="Bot: Search any API..."><button onclick="searchAPIBot()">BOT SEARCH 🤖</button></div><div id="apiBotResult" style="margin-top:10px;font-size:13px"></div></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0"><button class="chip" onclick="filterAPI('all')">All 500 💖</button><button class="chip" onclick="filterAPI('Music')">Music</button><button class="chip" onclick="filterAPI('Movies')">Movies</button><button class="chip" onclick="filterAPI('Other')">Other</button></div>
+<input id="apiSearch" placeholder="Search my 500 APIs..." oninput="renderAPIs()">
+<div id="apiList"></div>
+<h2>💻 Online Terminal 💖</h2>
+<input id="termUrl" value="https://api.open-meteo.com/v1/forecast?latitude=-17.82&longitude=31.05&current=temperature_2m">
+<button class="btn btn-love" style="width:100%" onclick="checkAPI()">▶ CHECK IF ALIVE 💖</button>
+<div class="terminal" id="terminal">TalentC Digital Terminal v13
+$ ready
+</div>
+<div id="apiResult" style="background:#1c0f1e;padding:12px;border-radius:12px;font-size:12px;white-space:pre-wrap;margin-top:10px">Tap TEST on any API...</div>
+</div>
+
+<div id="page-cyber" class="page">
+<h2>🛡️ Cyber Security Lab - Free 💖</h2>
+<div class="cyberBox"><h3>🔗 1. Link Scam Checker 💖</h3><input id="cyberUrl" placeholder="https://free-money-win-now.com/login"><button class="btn btn-red" style="width:100%" onclick="checkLink()">🔍 Check Link 💖</button><div id="linkResult" style="margin-top:10px"></div></div>
+<div class="cyberBox"><h3>📧 2. Email Leak Checker 💖</h3><input id="cyberEmail" placeholder="you@gmail.com"><button class="btn btn-love" style="width:100%" onclick="checkLeak()">🔍 Check Leak 💖</button><div id="leakResult" style="margin-top:10px"></div></div>
+<div class="cyberBox"><h3>🔑 3. Password Checker 💖</h3><input id="cyberPass" type="password" placeholder="Type password..."><button class="btn btn-green" style="width:100%" onclick="checkPass()">🔍 Check Password 💖</button><div id="passResult" style="margin-top:10px"></div></div>
+<div class="cyberBox"><h3>🌐 4. My IP Checker 💖</h3><button class="btn btn-green" style="width:100%" onclick="checkIP()">🔍 Show My IP 💖</button><div id="ipResult" style="margin-top:10px"></div></div>
+<div class="cyberBox"><h3>💸 5. EcoCash / Bank Scam Checker 💖</h3><textarea id="scamSms" placeholder="Paste SMS here..."></textarea><button class="btn btn-red" style="width:100%" onclick="checkSmsScam()">🔍 Check SMS 💖</button><div id="smsResult" style="margin-top:10px"></div></div>
+<div class="cyberBox"><h3>📱 6. WhatsApp Scam Checker 💖</h3><input id="waScam" placeholder="Paste WhatsApp message..."><button class="btn btn-love" style="width:100%" onclick="checkWaScam()">🔍 Check WhatsApp 💖</button><div id="waResult" style="margin-top:10px"></div></div>
+<div class="cyberBox"><h3>🔐 7. 2FA Guide 💖</h3><p style="font-size:13px">WhatsApp: Settings > Account > Two-step verification<br>Gmail: Settings > Security > 2-Step Verification<br><b>Never share your 6-digit code!</b></p></div>
+<div class="cyberBox"><h3>🚨 8. Report Scam 💖</h3><button class="btn btn-red" onclick="order('I want to report a scam')">🚨 Report Scam 💖</button></div>
+</div>
+
+<div id="page-contact" class="page">
+<h2>Contact TalentC Digital 💖</h2>
+<div class="card"><img class="round" src="profile.jpg" onerror="this.onerror=null;this.src='IMG-20261122-WA0000.jpg'"><div class="info"><b>TalentC Digital 💖</b><p>Tinashe Chabwinja • Warren Park, Harare</p></div></div>
+<div class="card"><div class="info"><b>+263 777 647 498 💖</b><p>WhatsApp / Call</p></div><a href="https://wa.me/263777647498?text=Hi%20TalentC%20Digital!" target="_blank"><button class="btn btn-green">WhatsApp 💖</button></a></div>
+<div class="card"><div class="info"><b>tinashechabwinja@gmail.com</b><p>Email</p></div><a href="mailto:tinashechabwinja@gmail.com"><button class="btn btn-dark">Email 💖</button></a></div>
+<input id="cName" placeholder="Your Name 💖"><input id="cMsg" placeholder="I want a website...">
+<button class="btn btn-love" style="width:100%" onclick="sendContact()">Send Via WhatsApp 💖</button>
+<div class="loveNote">💖 Thank you for supporting TalentC Digital! 💖</div>
+</div>
+
+<div class="footer">💖 TalentC Digital © 2026 • Creator: TalentC • tinashechabwinja@gmail.com • +263 777 647 498 • Warren Park, Harare</div>
+<div id="player"><b id="nowTitle">Now Playing 💖</b><audio id="mainAudio" controls></audio><button class="btn btn-dark" style="margin-top:6px;width:100%" onclick="closePlayer()">Close Player ✖</button></div>
+
+<script>
+var TMDB_TOKEN = "PASTE_YOUR_NEW_BEARER_TOKEN_HERE";
+var TMDB_API_KEY = "PASTE_YOUR_NEW_API_KEY_HERE";
+var JAMENDO_ID="e14e5976";
+var MY_NEWS = [
+  {title:"💖 TalentC Digital v13 Launched!", body:"World News + Weather + AI + API Bot + Movies + Unlimited Quiz. TalentC Digital in Warren Park.", img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800", date:"27 Nov 2026"},
+  {title:"🌐 Websites Now $50 - Made With Love", body:"TalentC Digital is making websites for schools, shops, churches in Harare. WhatsApp +263 777 647 498 to order.", img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800", date:"27 Nov 2026"}
+];
+(function(){try{var h=document.getElementById("hearts");if(!h) return;var emojis=["💖","💕","✨","💗","🌸"];for(var i=0;i<14;i++){var s=document.createElement("span");s.innerText=emojis[i%emojis.length];s.style.left=(Math.random()*100)+"%";s.style.animationDelay=(Math.random()*8)+"s";s.style.animationDuration=(6+Math.random()*6)+"s";s.style.fontSize=(14+Math.random()*14)+"px";h.appendChild(s);}}catch(e){}})();
+function safeGet(id){return document.getElementById(id);}
+function safeLSGet(k,d){try{return localStorage.getItem(k)||d;}catch(e){return d;}}
+function safeLSSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function esc(s){return String(s||"").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function go(p){try{document.querySelectorAll(".page").forEach(function(x){x.classList.remove("show")});var pg=safeGet("page-"+p);if(pg)pg.classList.add("show");document.querySelectorAll(".nav button").forEach(function(b){b.classList.remove("active")});var nb=safeGet("n-"+p);if(nb)nb.classList.add("active");window.scrollTo(0,0); if(p==='news'){loadNews('world'); loadNewsWeather('all');} if(p==='movies'){loadLatestMovies();} if(p==='music'){if(!mSongs.length) searchMusic();}}catch(e){}}
+function order(s){window.open("https://wa.me/263777647498?text="+encodeURIComponent("Hi TalentC Digital, I want: "+s),"_blank");}
+function sendContact(){var n=(safeGet("cName")&&safeGet("cName").value)||"Friend";var m=(safeGet("cMsg")&&safeGet("cMsg").value)||"Hi TalentC Digital";window.open("https://wa.me/263777647498?text="+encodeURIComponent("Hi TalentC Digital, I am "+n+". "+m+" 💖"),"_blank");}
+function closePlayer(){try{var a=safeGet("mainAudio");if(a){a.pause();a.removeAttribute("src");}var p=safeGet("player");if(p)p.style.display="none";}catch(e){}}
+var mSongs=[];var cbCounter=0;
+function cleanName(s){if(!s) return "Unknown";s=String(s).trim().replace(/\.mp3$/i,"").replace(/_/g," ").replace(/\s+/g," ");return s.toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()});}
+function cleanArtist(s){if(!s) return "Unknown";return String(s).trim();}
+function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"))},ms)})]);}
+function jsonp(url){return new Promise(function(res){cbCounter++;var cb="tc_"+cbCounter+"_"+Date.now();var sc=document.createElement("script");var done=false;var t=setTimeout(function(){fin([])},7000);function fin(d){if(done)return;done=true;clearTimeout(t);if(sc.parentNode)sc.parentNode.removeChild(sc);try{delete window[cb]}catch(e){}res(d||[]);}window[cb]=function(d){fin(d)};sc.onerror=function(){fin([])};sc.src=url+(url.indexOf("?")!==-1?"&":"?")+"callback="+cb;document.body.appendChild(sc);});}
+async function loadJamendo(q){try{var r=await withTimeout(fetch("https://api.jamendo.com/v3.0/tracks/?client_id="+JAMENDO_ID+"&format=json&search="+encodeURIComponent(q)+"&limit=10&include=musicinfo&audioformat=mp32"),7000);var d=await r.json();return (d.results||[]).map(function(s){return {name:cleanName(s.name),artist:cleanArtist(s.artist_name),img:s.image||"",audio:s.audio,dl:s.audiodownload||""}});}catch(e){return [];}}
+async function loadAudius(q){try{var r=await withTimeout(fetch("https://discoveryprovider.audius.co/v1/tracks/search?query="+encodeURIComponent(q)+"&app_name=TalentC&limit=10"),7000);var d=await r.json();return (d.data||[]).map(function(s){return {name:cleanName(s.title),artist:cleanArtist(s.user&&s.user.handle?s.user.handle:"Audius"),img:(s.artwork&&s.artwork["150x150"])||"",audio:"https://discoveryprovider.audius.co/v1/tracks/"+s.id+"/stream?app_name=TalentC",dl:"https://discoveryprovider.audius.co/v1/tracks/"+s.id+"/stream?app_name=TalentC"}});}catch(e){return [];}}
+async function loadITunes(q){try{var d=await jsonp("https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=music&limit=10");if(!d||!d.results)return[];return d.results.filter(function(s){return s.previewUrl}).map(function(s){return {name:cleanName(s.trackName),artist:cleanArtist(s.artistName),img:s.artworkUrl100?s.artworkUrl100.replace("100x100","300x300"):"",audio:s.previewUrl,dl:"",buy:s.trackViewUrl||"#"}});}catch(e){return [];}}
+async function loadDeezer(q){try{var d=await jsonp("https://api.deezer.com/search?q="+encodeURIComponent(q)+"&limit=10&output=jsonp");if(!d||!d.data)return[];return d.data.filter(function(s){return s.preview}).map(function(s){return {name:cleanName(s.title),artist:cleanArtist(s.artist?s.artist.name:"Deezer"),img:s.album?s.album.cover_medium:"",audio:s.preview,dl:"",buy:s.link||"#"}});}catch(e){return [];}}
+function quickMusic(t){var el=safeGet("mq");if(el)el.value=t;searchMusic();}
+async function searchMusic(){try{var q=((safeGet("mq")&&safeGet("mq").value)||"").trim()||"Hulengende";var st=safeGet("mStatus");if(st)st.innerHTML="Searching...";var mr=safeGet("mResults");if(mr)mr.innerHTML="";var res=await Promise.all([loadJamendo(q),loadAudius(q),loadITunes(q),loadDeezer(q)]);var all=[];res.forEach(function(r){all=all.concat(r||[]);});var seen={};var clean=[];all.forEach(function(s){if(!s||!s.name||!s.audio) return;var k=s.name.toLowerCase()+"|"+s.artist.toLowerCase();if(seen[k])return;seen[k]=1;clean.push(s);});var qq=q.toLowerCase();var top=clean.filter(function(s){return s.name.toLowerCase().indexOf(qq)!==-1||s.artist.toLowerCase().indexOf(qq)!==-1;});var rest=clean.filter(function(s){return top.indexOf(s)===-1;});var sorted=top.concat(rest);mSongs=sorted;if(st)st.innerHTML="Found "+sorted.length+" songs for "+esc(q)+" 💖";if(!sorted.length){if(mr)mr.innerHTML="<p>No songs</p>";return;}var html="";sorted.forEach(function(s,i){var dl=s.dl?'<button class="btn btn-green" style="width:100%;margin-top:6px" onclick="dlSong('+i+')">⬇ Download 💖</button>':'<a href="'+(s.buy||"#")+'" target="_blank"><button class="btn btn-dark" style="width:100%;margin-top:6px">Get Full Song 💖</button></a>';html+='<div class="card"><img src="'+(s.img||"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=200")+'" onerror="this.src=\'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=200\'"><div class="info"><b>'+esc(s.name)+'</b><p>'+esc(s.artist)+'</p><button class="btn btn-love" style="width:100%;margin-top:6px" onclick="playSong('+i+')">▶ Play 💖</button>'+dl+'</div></div>';});if(mr)mr.innerHTML=html;}catch(e){var st2=safeGet("mStatus");if(st2)st2.innerHTML="Music could not load - check internet 💖";}}
+function playSong(i){try{var s=mSongs[i];if(!s||!s.audio) return;var a=safeGet("mainAudio");if(!a) return;a.pause();var pl=safeGet("player");if(pl)pl.style.display="block";var nt=safeGet("nowTitle");if(nt)nt.innerText="▶ "+s.name+" - "+s.artist+" 💖";a.src=s.audio;var pr=a.play();if(pr)pr.catch(function(){});}catch(e){}}
+function dlSong(i){try{var s=mSongs[i];if(!s||!s.dl) return;var a=document.createElement("a");a.href=s.dl;a.download=(s.name||"song")+".mp3";a.target="_blank";document.body.appendChild(a);a.click();a.remove();}catch(e){}}
+function quickMovie(t){var el=safeGet("mvq");if(el)el.value=t;searchMovies();}
+async function loadLatestMovies(){try{var st=safeGet("mvStatus");if(st)st.innerHTML="Loading latest movies...";var mr=safeGet("mvResults");if(mr)mr.innerHTML="";var results=[];
+if(TMDB_TOKEN && TMDB_TOKEN.indexOf("PASTE_YOUR")!==0){try{var r=await withTimeout(fetch("https://api.themoviedb.org/3/trending/movie/week?language=en-US",{headers:{accept:"application/json",Authorization:"Bearer "+TMDB_TOKEN}}),8000);var d=await r.json();(d.results||[]).slice(0,12).forEach(function(m){results.push({title:m.title,img:m.poster_path?"https://image.tmdb.org/t/p/w300"+m.poster_path:"",rating:m.vote_average,desc:m.overview,date:m.release_date,source:"Latest 💖"});});}catch(e){}}
+if(!results.length){try{var r2=await withTimeout(fetch("https://api.tvmaze.com/shows?page=1"),7000);var d2=await r2.json();(d2||[]).slice(0,12).forEach(function(s){results.push({title:s.name,img:(s.image&&s.image.medium)||"",rating:(s.rating&&s.rating.average)||"N/A",desc:(s.summary||"").replace(/<[^>]*>/g,"").slice(0,200),date:s.premiered,source:"Latest"});});}catch(e){}}
+if(st)st.innerHTML="Latest Movies - "+results.length+" trending this week 💖";if(!results.length){if(mr)mr.innerHTML="<p>No movies found.</p>";return;}var html="";results.forEach(function(m,i){html+='<div class="card"><img src="'+(m.img||"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200")+'"><div class="info"><b>'+esc(m.title||"Unknown")+'</b><p>⭐ '+m.rating+' • '+(m.date||"")+' • '+m.source+'</p><p>'+esc((m.desc||"").slice(0,120))+'</p><button class="btn btn-love" style="margin-top:6px" onclick="showMovie('+i+')">View Details 💖</button></div></div>';});window._movies=results;if(mr)mr.innerHTML=html;}catch(e){}}
+async function searchMovies(){try{var q=((safeGet("mvq")&&safeGet("mvq").value)||"").trim();if(!q){loadLatestMovies();return;}var st=safeGet("mvStatus");if(st)st.innerHTML="Searching movies...";var mr=safeGet("mvResults");if(mr)mr.innerHTML="";var md=safeGet("movieDetail");if(md)md.innerHTML="";var results=[];
+if(TMDB_TOKEN && TMDB_TOKEN.indexOf("PASTE_YOUR")!==0){try{var r=await withTimeout(fetch("https://api.themoviedb.org/3/search/movie?query="+encodeURIComponent(q)+"&include_adult=false&language=en-US&page=1",{headers:{accept:"application/json",Authorization:"Bearer "+TMDB_TOKEN}}),8000);var d=await r.json();(d.results||[]).slice(0,10).forEach(function(m){results.push({title:m.title,img:m.poster_path?"https://image.tmdb.org/t/p/w300"+m.poster_path:"",rating:m.vote_average,desc:m.overview,date:m.release_date,source:"TMDB 💖"});});}catch(e){}}else if(TMDB_API_KEY && TMDB_API_KEY.indexOf("PASTE_YOUR")!==0){try{var r2=await withTimeout(fetch("https://api.themoviedb.org/3/search/movie?api_key="+TMDB_API_KEY+"&query="+encodeURIComponent(q)),8000);var d2=await r2.json();(d2.results||[]).slice(0,10).forEach(function(m){results.push({title:m.title,img:m.poster_path?"https://image.tmdb.org/t/p/w300"+m.poster_path:"",rating:m.vote_average,desc:m.overview,date:m.release_date,source:"TMDB 💖"});});}catch(e){}}
+try{var r3=await withTimeout(fetch("https://api.tvmaze.com/search/shows?q="+encodeURIComponent(q)),7000);var d3=await r3.json();(d3||[]).slice(0,6).forEach(function(it){var s=it.show||{};results.push({title:s.name,img:(s.image&&s.image.medium)||"",rating:(s.rating&&s.rating.average)||"N/A",desc:(s.summary||"").replace(/<[^>]*>/g,"").slice(0,200),date:s.premiered,source:"TVMaze"});});}catch(e){}
+if(st)st.innerHTML="Found "+results.length+" for "+esc(q)+" 💖";if(!results.length){if(mr)mr.innerHTML="<p>No movies</p>";return;}var html="";results.forEach(function(m,i){html+='<div class="card"><img src="'+(m.img||"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200")+'"><div class="info"><b>'+esc(m.title||"Unknown")+'</b><p>⭐ '+m.rating+' • '+(m.date||"")+' • '+m.source+'</p><p>'+esc((m.desc||"").slice(0,120))+'</p><button class="btn btn-love" style="margin-top:6px" onclick="showMovie('+i+')">View Details 💖</button></div></div>';});window._movies=results;if(mr)mr.innerHTML=html;}catch(e){}}
+function showMovie(i){try{var m=(window._movies||[])[i];if(!m) return;var md=safeGet("movieDetail");if(!md) return;md.innerHTML='<div class="cyberBox"><h3>'+esc(m.title)+' 💖</h3>'+(m.img?'<img src="'+m.img+'" style="width:100%;max-width:300px;border-radius:12px">':"")+'<p style="margin-top:10px">'+esc(m.desc||"No description")+'</p><p>⭐ '+m.rating+' | '+(m.date||"N/A")+'</p></div>';}catch(e){}}
+var WORLD_CITIES=[{name:"Harare 🇿🇼",lat:-17.82,lon:31.05},{name:"London 🇬🇧",lat:51.50,lon:-0.12},{name:"New York 🇺🇸",lat:40.71,lon:-74.00},{name:"Cape Town 🇿🇦",lat:-33.92,lon:18.42},{name:"Lagos 🇳🇬",lat:6.52,lon:3.37},{name:"Dubai 🇦🇪",lat:25.20,lon:55.27},{name:"Johannesburg 🇿🇦",lat:-26.20,lon:28.04},{name:"Paris 🇫🇷",lat:48.85,lon:2.35}];
+function weatherEmoji(code){if(code===0) return "☀️ Clear";if(code<=3) return "⛅ Partly Cloudy";if(code<=48) return "🌫️ Fog";if(code<=67) return "🌧️ Rain";if(code<=77) return "❄️ Snow";if(code<=82) return "🌧️ Showers";if(code<=99) return "⛈️ Thunderstorm";return "🌤️";}
+async function loadNewsWeather(filter){try{var box=safeGet("newsWeather");if(!box) return;box.innerHTML="Loading weather reports...";var list=filter==='all'?WORLD_CITIES:WORLD_CITIES.filter(function(c){return c.name.toLowerCase().indexOf(filter)!==-1;});if(!list.length) list=WORLD_CITIES.slice(0,3);var html="";for(var i=0;i<list.length;i++){var c=list[i];try{var r=await withTimeout(fetch("https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+"&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m"),7000);var d=await r.json();var cur=d.current||{};html+='<div class="card"><div class="info"><b>'+c.name+' - '+weatherEmoji(cur.weather_code)+' - '+cur.temperature_2m+'°C</b><p>Humidity: '+(cur.relative_humidity_2m||"?")+'% • Wind: '+(cur.wind_speed_10m||"?")+' km/h • Live 💖</p></div></div>';}catch(e){html+='<div class="card"><div class="info"><b>'+c.name+'</b><p>Weather could not load 💖</p></div></div>';}}box.innerHTML=html;}catch(e){}}
+function getMyNewsExtra(){try{var s=localStorage.getItem("talentc_mynews");if(!s) return [];return JSON.parse(s);}catch(e){return [];}}
+function renderMyNews(){try{var all=MY_NEWS.concat(getMyNewsExtra());var html="";all.forEach(function(n){html+='<div class="card" style="flex-direction:column;align-items:flex-start"><img src="'+(n.img||"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800")+'" class="newsImg"><div class="info"><b>'+esc(n.title)+'</b><p>'+esc(n.date||"")+'</p><p>'+esc(n.body)+'</p></div></div>';});var nr=safeGet("newsResults");if(nr)nr.innerHTML=html;var ns=safeGet("newsStatus");if(ns)ns.innerHTML="Showing "+all.length+" news 💖";}catch(e){}}
+async function loadNews(cat){try{if(cat==='mynews'){renderMyNews();return;}var ns=safeGet("newsStatus");if(ns)ns.innerHTML="Loading WORLDWIDE "+esc(cat)+" news... 🌍";var q=cat==='harare'?"Harare Zimbabwe":cat==='zimbabwe'?"Zimbabwe":cat==='africa'?"Africa news":cat==='tech'?"technology news":cat==='sport'?"sport news":cat==='business'?"business news":cat==='music'?"music news":"world news";
+try{var r=await withTimeout(fetch("https://hn.algolia.com/api/v1/search?query="+encodeURIComponent(q)+"&tags=story&hitsPerPage=10"),7000);var d=await r.json();var hits=d.hits||[];if(hits.length){var html="";hits.forEach(function(h){html+='<div class="card"><div class="info"><b>'+esc(h.title||"News")+'</b><p>🌍 Worldwide • By '+esc(h.author||"Unknown")+' • '+new Date(h.created_at).toDateString()+'</p><a href="'+(h.url||"https://news.ycombinator.com/item?id="+h.objectID)+'" target="_blank">Read Full Story →</a></div></div>';});var nr2=safeGet("newsResults");if(nr2)nr2.innerHTML=html;if(ns)ns.innerHTML="🌍 WORLDWIDE NEWS for "+esc(q)+" - "+hits.length+" stories 💖";return;}}catch(e){}
+try{var r2=await withTimeout(fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(q)+"&format=json&no_html=1&skip_disambig=1"),7000);var d2=await r2.json();var html2="";(d2.RelatedTopics||[]).slice(0,8).forEach(function(t){if(t.Text) html2+='<div class="card"><div class="info"><b>'+esc(t.Text.slice(0,80))+'</b><p>'+esc(t.Text.slice(0,200))+'</p><a href="'+(t.FirstURL||"#")+'" target="_blank">Read More →</a></div></div>';});if(html2){var nr3=safeGet("newsResults");if(nr3)nr3.innerHTML=html2;if(ns)ns.innerHTML="Worldwide news for "+esc(q)+" 💖";return;}}catch(e){}
+var nr4=safeGet("newsResults");if(nr4)nr4.innerHTML='<div class="card"><div class="info"><b>📰 Latest '+esc(q)+' - WORLDWIDE</b><p>Tap to read live on Google News:</p><a href="https://news.google.com/search?q='+encodeURIComponent(q)+'&hl=en" target="_blank"><button class="btn btn-love">Open Google News World →</button></a> <a href="https://www.bbc.com/news/world" target="_blank"><button class="btn btn-dark">BBC World →</button></a></div></div>';}catch(e){}}
+function searchNews(){var q=((safeGet("newsQ")&&safeGet("newsQ").value)||"").trim();if(!q){loadNews('world');return;}loadNews(q);}
+function addMyNews(){try{var t=(safeGet("myNewsTitle")&&safeGet("myNewsTitle").value||"").trim();var b=(safeGet("myNewsBody")&&safeGet("myNewsBody").value||"").trim();var img=(safeGet("myNewsImg")&&safeGet("myNewsImg").value||"").trim();if(!t||!b){alert("Add title + body first 💖");return;}var arr=getMyNewsExtra();arr.unshift({title:t,body:b,img:img||"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800",date:new Date().toDateString()});try{localStorage.setItem("talentc_mynews",JSON.stringify(arr));}catch(e){}if(safeGet("myNewsTitle"))safeGet("myNewsTitle").value="";if(safeGet("myNewsBody"))safeGet("myNewsBody").value="";if(safeGet("myNewsImg"))safeGet("myNewsImg").value="";alert("Published! 💖");renderMyNews();}catch(e){}}
+var quizPool=[{q:"What is 15 + 27?",a:["32","42","52","37"],c:1,cat:"Maths 💖"},{q:"Harare is capital of?",a:["Zambia","Zimbabwe","Botswana","Malawi"],c:1,cat:"Geography 💖"},{q:"Who sang Disaster?",a:["Winky D","Hulengende","Jah Prayzah","Alick Macheso"],c:0,cat:"Zim Music 💖"},{q:"Largest planet?",a:["Mars","Earth","Jupiter","Saturn"],c:2,cat:"Science 💖"},{q:"HTML stands for?",a:["Hyper Text Markup Language","High Tech","Home Tool","Hyperlink Text"],c:0,cat:"Coding 💖"},{q:"What is 9 x 8?",a:["72","81","64","96"],c:0,cat:"Maths 💖"},{q:"What is 100 - 45?",a:["55","45","65","50"],c:0,cat:"Maths 💖"},{q:"What is 12 x 12?",a:["124","144","132","120"],c:1,cat:"Maths 💖"},{q:"What is 50 / 5?",a:["5","10","15","20"],c:1,cat:"Maths 💖"},{q:"What is 7 + 7 + 7?",a:["21","14","28","77"],c:0,cat:"Maths 💖"},{q:"Capital of South Africa?",a:["Pretoria","Cape Town","Joburg","Durban"],c:0,cat:"Geography 💖"},{q:"Capital of Zambia?",a:["Lusaka","Harare","Lilongwe","Gaborone"],c:0,cat:"Geography 💖"},{q:"Which river is in Victoria Falls?",a:["Zambezi","Limpopo","Nile","Orange"],c:0,cat:"Geography 💖"},{q:"Largest country in Africa?",a:["Nigeria","Algeria","Egypt","Sudan"],c:1,cat:"Geography 💖"},{q:"Which country is Harare in?",a:["Zimbabwe","Zambia","Mozambique","Botswana"],c:0,cat:"Geography 💖"},{q:"Who is the Gaffa?",a:["Winky D","Jah Prayzah","Hulengende","Nutty O"],c:0,cat:"Zim Music 💖"},{q:"Who sang Kure Kure?",a:["Jah Prayzah","Winky D","Hulengende","Alick Macheso"],c:0,cat:"Zim Music 💖"},{q:"Amapiano comes from?",a:["South Africa","Zimbabwe","Nigeria","Ghana"],c:0,cat:"Music 💖"},{q:"How many strings on guitar?",a:["4","5","6","7"],c:2,cat:"Music 💖"},{q:"What is H2O?",a:["Water","Oxygen","Salt","Fire"],c:0,cat:"Science 💖"},{q:"Sun rises from?",a:["West","East","North","South"],c:1,cat:"Science 💖"},{q:"How many legs does spider have?",a:["6","8","4","10"],c:1,cat:"Science 💖"},{q:"What gas do plants take?",a:["Oxygen","Carbon Dioxide","Nitrogen","Helium"],c:1,cat:"Science 💖"},{q:"What is 2 to the power 3?",a:["6","8","9","5"],c:1,cat:"Maths 💖"},{q:"Python is a?",a:["Snake + Coding Language","Car","Food","Country"],c:0,cat:"Coding 💖"},{q:"CSS is used for?",a:["Styling websites","Cooking","Music","Maths"],c:0,cat:"Coding 💖"},{q:"What does AI mean?",a:["Artificial Intelligence","Always Inside","Apple Internet","Air India"],c:0,cat:"Coding 💖"},{q:"What is the first book of Bible?",a:["Genesis","Exodus","Matthew","Psalms"],c:0,cat:"Bible 💖"},{q:"Who built the Ark?",a:["Moses","Noah","David","Abraham"],c:1,cat:"Bible 💖"},{q:"How many days did God create world?",a:["6","7","5","10"],c:0,cat:"Bible 💖"},{q:"Currency of Zimbabwe?",a:["ZiG","Rand","Dollar","Pula"],c:0,cat:"Zimbabwe 💖"},{q:"What is EcoCash?",a:["Mobile Money","Bank","Shop","Music App"],c:0,cat:"Zimbabwe 💖"},{q:"Football has how many players per team?",a:["9","10","11","12"],c:2,cat:"Sport 💖"},{q:"World Cup 2026 is in?",a:["USA + Canada + Mexico","Zimbabwe","England","Qatar"],c:0,cat:"Sport 💖"},{q:"How many minutes in football match?",a:["80","90","100","70"],c:1,cat:"Sport 💖"},{q:"What is 20% of 100?",a:["20","10","5","25"],c:0,cat:"Maths 💖"},{q:"What is 1 + 2 + 3 + 4?",a:["9","10","11","12"],c:1,cat:"Maths 💖"},{q:"Which animal is King of Jungle?",a:["Lion","Tiger","Elephant","Monkey"],c:0,cat:"Animals 💖"},{q:"Mhoro means?",a:["Hello in Shona","Goodbye","Thank you","Food"],c:0,cat:"Shona 💖"},{q:"Tatenda means?",a:["Thank you in Shona","Hello","Sorry","Love"],c:0,cat:"Shona 💖"},{q:"Rudo means?",a:["Love in Shona","Hate","Food","Money"],c:0,cat:"Shona 💖"},{q:"What is the past tense of go?",a:["Went","Goed","Gone to","Going"],c:0,cat:"English 💖"},{q:"What is plural of child?",a:["Childs","Children","Childes","Childrens"],c:1,cat:"English 💖"},{q:"What is 5 x 5 x 0?",a:["0","25","5","125"],c:0,cat:"Maths 💖"},{q:"Which is the smallest prime number?",a:["1","2","3","0"],c:1,cat:"Maths 💖"},{q:"What is the capital of France?",a:["London","Paris","Berlin","Rome"],c:1,cat:"Geography 💖"},{q:"What is the capital of USA?",a:["New York","Washington DC","Los Angeles","Chicago"],c:1,cat:"Geography 💖"},{q:"Who wrote Romeo and Juliet?",a:["Shakespeare","Dickens","Tolkien","Rowling"],c:0,cat:"English 💖"},{q:"How many colours in rainbow?",a:["6","7","8","5"],c:1,cat:"Science 💖"},{q:"What do bees make?",a:["Milk","Honey","Bread","Butter"],c:1,cat:"Science 💖"}];
+var score=0,lives=3,currentQuiz=[],askedCount=0;
+var best=parseInt(safeLSGet("talentc_best","0")||"0")||0;if(safeGet("best")) safeGet("best").innerText=best;
+function shuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}return arr;}
+function makeMathQ(){var a=Math.floor(Math.random()*50)+2;var b=Math.floor(Math.random()*20)+2;var type=Math.floor(Math.random()*4);var q="",ans=0;if(type==0){q="What is "+a+" + "+b+"?";ans=a+b;}if(type==1){q="What is "+(a+b)+" - "+b+"?";ans=a;}if(type==2){q="What is "+Math.floor(a/2)+" x "+b+"?";ans=Math.floor(a/2)*b;}if(type==3){q="What is "+(b*3)+" / 3?";ans=b;}var opts=[ans,ans+2,ans-2,ans+5];shuffle(opts);return {q:q,a:opts.map(String),c:opts.indexOf(ans),cat:"Maths - Unlimited 💖"};}
+function startQuiz(){try{score=0;lives=3;askedCount=0;var s=safeGet("score");if(s)s.innerText=score;var l=safeGet("lives");if(l)l.innerText=lives;var ak=safeGet("asked");if(ak)ak.innerText=0;currentQuiz=shuffle(quizPool.slice());showQ();}catch(e){}}
+function showQ(){try{if(lives<=0){var qt=safeGet("qText");if(qt)qt.innerText="Game Over! Score: "+score+" - You answered "+askedCount+" questions! 💖";var op=safeGet("opts");if(op)op.innerHTML='<button class="btn btn-love" onclick="startQuiz()">Play Again - Unlimited 💖</button>';if(score>best){best=score;safeLSSet("talentc_best",String(best));var b=safeGet("best");if(b)b.innerText=best;}return;}if(currentQuiz.length===0){currentQuiz=shuffle(quizPool.slice());}if(askedCount>0&&askedCount%5===0){currentQuiz.unshift(makeMathQ());}var it=currentQuiz.shift();window._currentQ=it;askedCount++;var ak2=safeGet("asked");if(ak2)ak2.innerText=askedCount;var qt2=safeGet("qText");if(qt2)qt2.innerText="Q"+askedCount+": "+it.q+" - Unlimited 💖";var qc=safeGet("qCat");if(qc)qc.innerText=it.cat+" | Score: "+score;var h="";it.a.forEach(function(o,i){h+='<button class="opt" onclick="answer('+i+')">'+esc(o)+'</button>';});var op2=safeGet("opts");if(op2)op2.innerHTML=h;}catch(e){}}
+function answer(i){try{var it=window._currentQ;if(!it) return;if(i===it.c){score+=10;var qt=safeGet("qText");if(qt)qt.innerText="✅ Correct! +10 - You are amazing 💖";}else{lives--;var qt2=safeGet("qText");if(qt2)qt2.innerText="❌ Wrong! Answer: "+it.a[it.c]+" - You got this 💖";}var s=safeGet("score");if(s)s.innerText=score;var l=safeGet("lives");if(l)l.innerText=lives;setTimeout(showQ,1000);}catch(e){}}
+function askQuick(q){var el=safeGet("aiInput");if(el)el.value=q;askAI();}
+async function askAI(){try{var inp=safeGet("aiInput");var t=((inp&&inp.value)||"").trim();if(!t) return;var box=safeGet("aiBox");if(!box) return;var userName=safeLSGet("talentc_name","");
+if(t.toLowerCase().indexOf("my name is")!==-1||t.toLowerCase().indexOf("i am ")===0||t.toLowerCase().indexOf("i'm ")===0){var nm=t.replace(/my name is|i am|i'm/gi,"").trim().replace(/[^a-zA-Z ]/g,"").trim();if(nm){userName=nm;safeLSSet("talentc_name",nm);box.innerHTML+='<div class="msg me">You: '+esc(t)+'</div>';box.innerHTML+='<div class="msg">🤖 <b>TalentC AI 💖</b><br><br>Nice to meet you, '+esc(nm)+'! I will remember your name now. How can I help you today, '+esc(nm)+'?</div>';if(inp)inp.value="";box.scrollTop=box.scrollHeight;return;}}
+box.innerHTML+='<div class="msg me">You: '+esc(t)+'</div>';if(inp)inp.value="";box.innerHTML+='<div class="msg" id="aiTyping">🤖 TalentC AI is typing... 💖</div>';box.scrollTop=box.scrollHeight;
+var infoText="";
+try{var r=await withTimeout(fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t)),7000);var d=await r.json();if(d.extract){infoText=esc(d.extract.slice(0,900));}}catch(e){}
+try{if(!infoText){var rd=await withTimeout(fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(t.split(" ").slice(-1)[0])),6000);var dd=await rd.json();if(dd&&dd[0]&&dd[0].meanings&&dd[0].meanings[0]&&dd[0].meanings[0].definitions[0]){infoText=esc(dd[0].meanings[0].definitions[0].definition);}}}catch(e){}
+var typing=document.getElementById("aiTyping");if(typing) typing.remove();
+var reply=getAIReply(t,infoText,userName);
+var finalText=reply+(infoText?"<br><br>"+infoText:"");
+box.innerHTML+='<div class="msg">🤖 <b>TalentC AI 💖</b><br><br>'+finalText+'<br><br><span style="color:#999;font-size:12px">Creator: TalentC | tinashechabwinja@gmail.com | +263 777 647 498</span></div>';box.scrollTop=box.scrollHeight;}catch(e){}}
+function getAIReply(t,info,userName){var l=t.toLowerCase().trim();var name=userName?" "+userName:"";if(l=="hi"||l=="hello"||l=="hey"||l=="hie"||l.indexOf("how are you")!==-1) return "Hello"+name+"! I'm doing great, thank you for asking! How can I help you today? You can ask me about music, movies, news, coding, school, or anyone famous.";
+if(l.indexOf("who are you")!==-1||l.indexOf("your name")!==-1) return "I am TalentC AI, a friendly assistant. I can explain things simply, help with school, coding, music, movies, news and cyber safety.";
+if(l.indexOf("talentc")!==-1) return "TalentC Digital is a developer from Warren Park, Harare. Websites, apps, AI chatbots, APIs and cyber tools. WhatsApp: +263 777 647 498.";
+if(l.indexOf("tinashe")!==-1) return "Tinashe Chabwinja is the founder of TalentC Digital, Warren Park, Harare. HTML, CSS, Python, APIs, AI, Cyber. WhatsApp: +263 777 647 498.";
+if(l.indexOf("thank")!==-1) return "You're so welcome"+name+"! You are appreciated! Is there anything else you want to know?";
+if(l.indexOf("love")!==-1) return "Thank you"+name+"! Love means caring, helping and building beautiful things for others.";
+if(l.indexOf("music")!==-1) return "For music, go to the Music tab. Search any song - Amapiano, Gospel, Winky D, Hulengende. You can Play and Download.";
+if(l.indexOf("movie")!==-1||l.indexOf("film")!==-1) return "For movies, go to Movies tab. Search Avengers, Avatar, Black Panther. Tap View Details.";
+if(l.indexOf("news")!==-1||l.indexOf("weather")!==-1) return "For news, go to World News tab. Worldwide News + Weather Reports for Harare, London, New York, Cape Town, Lagos, Dubai and more.";
+if(l.indexOf("scam")!==-1||l.indexOf("cyber")!==-1||l.indexOf("hack")!==-1) return "Stay safe"+name+"! Go to Cyber tab. Never share your PIN, OTP or password. Never click 'You Won' links. Check any link, SMS or WhatsApp message there.";
+if(l.indexOf("api")!==-1) return "API is like a waiter in a restaurant. You ask for something, it brings it from the kitchen (server). Go to 500 APIs tab - use API BOT to search ALL APIs.";
+if(l.indexOf("python")!==-1) return "Python is a simple, powerful coding language. Beginners love it. You can build websites, apps, AI and games with it. Example: print('Hello TalentC')";
+if(l.indexOf("html")!==-1) return "HTML is the skeleton of a website. It builds headings, buttons, images. CSS is the beauty - colours, design. JavaScript is the brain - makes it work.";
+if(l.indexOf("what is")!==-1||l.indexOf("who is")!==-1) return "Here is the information for you:";
+if(l.indexOf("how to")!==-1||l.indexOf("how do")!==-1) return "Let me explain step-by-step: 1. Understand what you want 2. Break it into small steps 3. Try one step at a time.";
+if(l.indexOf("joke")!==-1) return "Why did the developer go broke? Because he used up all his cache! Want another joke? Ask me again!";
+if(l.indexOf("bye")!==-1) return "Bye bye"+name+"! Thank you for chatting. Come back soon!";
+if(l.indexOf("explain simpler")!==-1||l.indexOf("simpler")!==-1) return "Okay"+name+", super simple version: Think of it like something you already know. Read below slowly, one line at a time.";
+return "Here is the information for <b>"+esc(t)+"</b>:<br><br>"+(info?"":"Try typing just 1 or 2 words, like 'Python' or 'Harare'.");}
+var apiFilter="all";var APIS=[];
+function build500(){var base=[["Jamendo Music","Music","https://api.jamendo.com/v3.0/tracks/?client_id=YOUR_KEY&format=json","Free MP3 💖"],["Audius Music","Music","https://discoveryprovider.audius.co/v1/tracks/search?query=Amapiano","Free music"],["iTunes Search","Music","https://itunes.apple.com/search?term=Winky%20D&media=music","Music + preview"],["Deezer Search","Music","https://api.deezer.com/search?q=Hulengende","Music + preview"],["TVMaze","Movies","https://api.tvmaze.com/search/shows?q=Avengers","TV Shows"],["TMDB Movies","Movies","https://api.themoviedb.org/3/search/movie?query=Avengers","Movies - Needs YOUR token 💖"],["Open-Meteo Weather","Other","https://api.open-meteo.com/v1/forecast?latitude=-17.82&longitude=31.05&current=temperature_2m","Harare weather 💖"],["Rest Countries","Other","https://restcountries.com/v3.1/name/Zimbabwe","Country info"],["Exchange Rate","Other","https://open.er-api.com/v6/latest/USD","USD to ZiG"],["CoinGecko","Other","https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd","Bitcoin"],["Bible API","Other","https://bible-api.com/John%203:16","Bible 💖"],["Wikipedia","Other","https://en.wikipedia.org/api/rest_v1/page/summary/Harare","Wikipedia 💖"],["World News","Other","https://hn.algolia.com/api/v1/search?query=world","Worldwide News 💖"]];var out=[];base.forEach(function(b,i){out.push({id:i+1,name:b[0],cat:b[1],url:b[2],desc:b[3]});});var words=["love","music","harare","zimbabwe","amapiano","gospel","afrobeats","coding","python","ai","football","jesus","chicken","bitcoin","dog","cat","book","movie","game","food"];var patterns=[["JSONPlaceholder","Other","https://jsonplaceholder.typicode.com/","Fake data"],["DummyJSON","Other","https://dummyjson.com/","Fake shop"],["Open Library","Other","https://openlibrary.org/search.json?q=","Books"],["PokeAPI","Movies","https://pokeapi.co/api/v2/pokemon/","Pokemon"],["Dog API","Other","https://dog.ceo/api/breed/","Dog images"],["Cat Facts","Other","https://catfact.ninja/fact","Cat facts"],["Advice","Other","https://api.adviceslip.com/advice","Advice"],["Agify","Other","https://api.agify.io/?name=","Age guess"]];var idx=out.length;for(var p=0;p<patterns.length && idx<500;p++){for(var w=0;w<words.length && idx<500;w++){for(var n=0;n<3 && idx<500;n++){idx++;out.push({id:idx,name:patterns[p][0]+" "+words[w]+" "+(n+1),cat:patterns[p][1],url:patterns[p][2]+words[w],desc:patterns[p][3]});}}}return out.slice(0,500);}
+APIS=build500();
+function filterAPI(c){apiFilter=c;renderAPIs();}
+function renderAPIs(){try{var q=((safeGet("apiSearch")&&safeGet("apiSearch").value)||"").toLowerCase();var list=APIS.filter(function(a){return (apiFilter==="all"||a.cat.toLowerCase()===apiFilter.toLowerCase())&&(a.name.toLowerCase().indexOf(q)!==-1||a.desc.toLowerCase().indexOf(q)!==-1);});var html="<p style='color:#bbb'>Showing "+Math.min(list.length,30)+" of "+list.length+" APIs • Total: 500 💖</p>";list.slice(0,30).forEach(function(a){var realIdx=APIS.indexOf(a);html+='<div class="apiRow"><b>#'+a.id+' '+esc(a.name)+' • '+a.cat+'</b><p>'+esc(a.desc)+'</p><code>'+esc(a.url)+'</code><button class="btn btn-love" onclick="copyAPI('+realIdx+')">📋 Copy 💖</button> <button class="btn btn-dark" onclick="testAPIinTerminal('+realIdx+')">TEST ▶</button></div>';});var al=safeGet("apiList");if(al)al.innerHTML=html||"<p>No API found</p>";}catch(e){}}
+function copyAPI(idx){try{var a=APIS[idx];if(!a) return;var done=function(){var ar=safeGet("apiResult");if(ar)ar.innerHTML="✅ Copied: "+a.name+" 💖\n"+a.url;};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a.url).then(done).catch(done);}else{done();}}catch(e){}}
+function testAPIinTerminal(idx){var a=APIS[idx];if(!a) return;var tu=safeGet("termUrl");if(tu)tu.value=a.url;checkAPI();}
+async function searchAPIBot(){try{var q=((safeGet("apiBotQ")&&safeGet("apiBotQ").value)||"").trim();var br=safeGet("apiBotResult");if(!q){if(br)br.innerHTML="Type something first 💖";return;}if(br)br.innerHTML="🤖 Bot searching...";
+try{var r=await withTimeout(fetch("https://api.publicapis.org/entries?title="+encodeURIComponent(q)),8000);var d=await r.json();var entries=d.entries||[];if(entries.length){var html="<b>🤖 Bot Found "+entries.length+" APIs 💖</b><br>";entries.slice(0,10).forEach(function(e){html+='<div class="apiRow"><b>'+esc(e.API)+'</b><p>'+esc(e.Description)+' • '+esc(e.Category)+'</p><code>'+esc(e.Link)+'</code><a href="'+e.Link+'" target="_blank">Open →</a></div>';});if(br)br.innerHTML=html;return;}}catch(e){}
+var found=APIS.filter(function(a){return a.name.toLowerCase().indexOf(q.toLowerCase())!==-1||a.desc.toLowerCase().indexOf(q.toLowerCase())!==-1;}).slice(0,10);
+if(found.length){var h="<b>🤖 Bot Found in 500:</b><br>";found.forEach(function(a){h+='<div class="apiRow"><b>'+esc(a.name)+'</b><p>'+esc(a.desc)+'</p><code>'+esc(a.url)+'</code></div>';});if(br)br.innerHTML=h;}else{if(br)br.innerHTML="🤖 No API found. Try: weather, crypto, music, movies, news";}}catch(e){}}
+async function checkAPI(){try{var url=((safeGet("termUrl")&&safeGet("termUrl").value)||"").trim();var term=safeGet("terminal");if(!url){if(term)term.innerHTML+="\n$ Enter URL 💖";return;}if(url.indexOf("http")!==0) url="https://"+url;if(term)term.innerHTML+="\n$ ping "+url;var start=Date.now();try{var r=await withTimeout(fetch(url,{mode:"cors"}),8000);var ms=Date.now()-start;if(term)term.innerHTML+="\n✅ ALIVE 💖 - Status "+r.status+" - "+ms+"ms";}catch(e){if(term)term.innerHTML+="\n⚠️ CORS blocked. Trying no-cors...";try{await withTimeout(fetch(url,{mode:"no-cors"}),8000);if(term)term.innerHTML+="\n✅ ALIVE (no-cors) 💖";}catch(e2){if(term)term.innerHTML+="\n❌ DEAD";}}if(term)term.scrollTop=term.scrollHeight;}catch(e){}}
+function checkLink(){try{var url=((safeGet("cyberUrl")&&safeGet("cyberUrl").value)||"").trim();var lr=safeGet("linkResult");if(!url){if(lr)lr.innerHTML="Enter link first 💖";return;}var l=url.toLowerCase();var score=100;var reasons=[];var bad=["free-money","win-now","claim-prize","login-verify","account-suspended","bit.ly","tinyurl",".tk",".ml","wallet-connect","airdrop","giveaway"];bad.forEach(function(w){if(l.indexOf(w)!==-1){score-=20;reasons.push(w);}});if(l.indexOf("https://")!==0){score-=20;reasons.push("No HTTPS");}if(l.indexOf("ecocash")!==-1 && l.indexOf("ecocash.co.zw")===-1){score-=30;reasons.push("Fake EcoCash");}score=Math.max(0,score);var v=score>=80?"✅ SAFE 💖":score>=50?"⚠️ CAUTION":"🚨 SCAM - DO NOT CLICK 💖";if(lr)lr.innerHTML="<b>"+v+"</b><br>Score: "+score+"/100<br>"+reasons.join("<br>");}catch(e){}}
+function checkLeak(){try{var email=((safeGet("cyberEmail")&&safeGet("cyberEmail").value)||"").trim();var lr=safeGet("leakResult");if(!email||email.indexOf("@")===-1){if(lr)lr.innerHTML="❌ Invalid email";return;}if(lr)lr.innerHTML="✅ Format OK 💖<br><a href='https://haveibeenpwned.com/account/"+encodeURIComponent(email)+"' target='_blank'>Check on HaveIBeenPwned →</a>";}catch(e){}}
+function checkPass(){try{var pw=(safeGet("cyberPass")&&safeGet("cyberPass").value)||"";var pr=safeGet("passResult");if(!pw){if(pr)pr.innerHTML="Type password first 💖";return;}var score=0;if(pw.length>=12) score+=30;else if(pw.length>=8) score+=15;if(/[A-Z]/.test(pw)) score+=20;if(/[a-z]/.test(pw)) score+=15;if(/[0-9]/.test(pw)) score+=15;if(/[!@#$%^&*]/.test(pw)) score+=20;var v=score<40?"🔴 WEAK":score<70?"🟡 MEDIUM":score<90?"🟢 STRONG 💖":"✅ VERY STRONG 💖";if(pr)pr.innerHTML="<b>"+v+" - "+score+"/100</b>";setTimeout(function(){var cp=safeGet("cyberPass");if(cp)cp.value="";},2000);}catch(e){}}
+async function checkIP(){try{var ir=safeGet("ipResult");if(ir)ir.innerHTML="Checking...";try{var r=await withTimeout(fetch("https://ipapi.co/json/"),7000);var d=await r.json();if(ir)ir.innerHTML="✅ IP: <b>"+esc(d.ip)+"</b><br>City: "+esc(d.city)+", "+esc(d.country_name)+"<br>ISP: "+esc(d.org);}catch(e){if(ir)ir.innerHTML="Could not load IP 💖";}}catch(e){}}
+function checkSmsScam(){try{var t=((safeGet("scamSms")&&safeGet("scamSms").value)||"").toLowerCase();var sr=safeGet("smsResult");if(!t){if(sr)sr.innerHTML="Paste SMS first 💖";return;}var bad=["you have won","congratulations","claim your prize","send pin","send otp","verify your account","account blocked","ecocash pin","double your money"];var found=[];bad.forEach(function(w){if(t.indexOf(w)!==-1) found.push(w);});if(found.length){if(sr)sr.innerHTML="🚨 SCAM SMS! Found: "+found.join(", ")+"<br><b>DO NOT send PIN / OTP.</b>";}else{if(sr)sr.innerHTML="✅ No obvious scam words. If it asks PIN, it is scam.";}}catch(e){}}
+function checkWaScam(){try{var t=((safeGet("waScam")&&safeGet("waScam").value)||"").toLowerCase();var wr=safeGet("waResult");if(!t){if(wr)wr.innerHTML="Paste message first 💖";return;}if(t.indexOf("hi mum")!==-1||t.indexOf("new number")!==-1||t.indexOf("send money")!==-1||t.indexOf("crypto")!==-1){if(wr)wr.innerHTML="🚨 WHATSAPP SCAM! Call real person on OLD number. DO NOT send money.";}else{if(wr)wr.innerHTML="⚠️ Caution - If they ask money / code / pin, it is scam.";}}catch(e){}}
+async function loadWidgets(){try{try{var r=await withTimeout(fetch("https://api.open-meteo.com/v1/forecast?latitude=-17.82&longitude=31.05&current=temperature_2m,relative_humidity_2m,weather_code"),7000);var d=await r.json();var t=d.current?d.current.temperature_2m:"?";var ww=safeGet("weatherWidget");if(ww)ww.innerHTML="🌦️ Harare: "+t+"°C • Humidity: "+(d.current?d.current.relative_humidity_2m:"?")+"% • Live 💖";}catch(e){var ww2=safeGet("weatherWidget");if(ww2)ww2.innerHTML="🌦️ Harare Weather: Could not load 💖";}try{var r2=await withTimeout(fetch("https://open.er-api.com/v6/latest/USD"),7000);var d2=await r2.json();var zig=d2.rates?d2.rates.ZWL||d2.rates.ZIG:"?";var rw=safeGet("rateWidget");if(rw)rw.innerHTML="💵 1 USD = "+zig+" ZiG • Live 💖";}catch(e){var rw2=safeGet("rateWidget");if(rw2)rw2.innerHTML="💵 USD Rate: Could not load 💖";}}catch(e){}}
+try{renderAPIs();loadWidgets();searchMusic();loadNews('world');loadNewsWeather('all');loadLatestMovies();}catch(e){}
+</script>
+</body>
+</html>
